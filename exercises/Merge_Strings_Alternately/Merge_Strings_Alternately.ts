@@ -1,3 +1,5 @@
+import assert from "node:assert";
+
 // TypeScript implementation for: Merge Strings Alternately
 function mergeAlternately(word1: string, word2: string): string {
     const longestWordLength = Math.max(word1.length, word2.length);
@@ -16,18 +18,17 @@ function mergeAlternately(word1: string, word2: string): string {
 
 
 
-
-
 // tests
 const word1 = "abc";
 const word2 = "pqr";
 // expected Output: "apbqcr"
-console.log(mergeAlternately(word1, word2));
+assert.strictEqual(mergeAlternately(word1, word2), "apbqcr");
 const word3 = "ab";
 const word4 = "pqrs";
 // expected Output: "apbqrs"
-console.log(mergeAlternately(word3, word4));
+assert.strictEqual(mergeAlternately(word3, word4), "apbqrs");
 const word5 = "abcd";
 const word6 = "pq";
 // expected Output: "apbqcd"
-console.log(mergeAlternately(word5, word6));
+assert.strictEqual(mergeAlternately(word5, word6), "apbqcd");
+console.log("all tests passed");
