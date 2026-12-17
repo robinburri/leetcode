@@ -13,38 +13,30 @@ Each exercise has its own directory under `exercises/` containing:
 
 ### TypeScript
 
-To run TypeScript files with `--watch` mode:
+Run everything from the repository root. Dependencies (TypeScript 5, ts-node, nodemon) are installed locally, so no global installs are needed.
 
 ```bash
-# Navigate to the specific exercise directory
-cd exercises/Exercise_Name
+# One-time setup
+npm install
 
-# Install TypeScript globally (if not already installed)
-npm install -g typescript
-
-# Run with ts-node in watch mode
-npx ts-node --watch Exercise_Name.ts
+# Run an exercise and re-run it automatically whenever a file changes
+npx nodemon --exec ts-node exercises/Exercise_Name/Exercise_Name.ts
 ```
 
-Alternatively, you can compile and run:
+To run an exercise once:
 
 ```bash
-# Compile TypeScript to JavaScript
-tsc Exercise_Name.ts
-
-# Run the compiled JavaScript
-node Exercise_Name.js
+npx ts-node exercises/Exercise_Name/Exercise_Name.ts
 ```
 
-For watch mode during development:
+Alternatively, you can compile and run (the generated `.js` files are git-ignored):
 
 ```bash
-# Install ts-node-dev for better watch experience
-npm install -g ts-node-dev
-
-# Run with watch mode
-ts-node-dev --respawn Exercise_Name.ts
+npx tsc exercises/Exercise_Name/Exercise_Name.ts
+node exercises/Exercise_Name/Exercise_Name.js
 ```
+
+> **Note:** TypeScript 7 (the native rewrite) is not compatible with ts-node, so the project pins TypeScript to version 5.
 
 ### Java
 
@@ -77,17 +69,9 @@ while ($true) { javac Exercise_Name.java; java Exercise_Name; Start-Sleep -Secon
 ### TypeScript Setup
 
 1. Install Node.js and npm
-2. Install TypeScript:
+2. Install the project dependencies from the repository root:
    ```bash
-   npm install -g typescript
-   ```
-3. Install ts-node for direct execution:
-   ```bash
-   npm install -g ts-node
-   ```
-4. Optional: Install ts-node-dev for better development experience:
-   ```bash
-   npm install -g ts-node-dev
+   npm install
    ```
 
 ### Java Setup
